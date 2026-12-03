@@ -1,0 +1,1024 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#090f20" />
+    <title>Wonderland TIME™ : DeFi DAO, Treasury & wMEMO Guide</title>
+    <meta
+      name="description"
+      content="Explore Wonderland Money, its DeFi DAO ecosystem, treasury strategy, wMEMO token, governance model, smart contracts and Avalanche blockchain history."
+    />
+    <meta
+      name="keywords"
+      content="Wonderland TIME, TIME token, Wonderland Money, Avalanche DeFi, wMEMO, MEMO, DAO, DeFi history"
+    />
+    <link rel="canonical" href="https://wonderland-zd.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Wonderland TIME™ : DeFi DAO, Treasury & wMEMO Guide"
+    />
+    <meta
+      property="og:description"
+      content="A detailed guide to Wonderland Money, TIME, MEMO, wMEMO, treasury governance and project history."
+    />
+    <meta property="og:url" content="https://wonderland-zd.github.io/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      :root {
+        --bg: #080d1b;
+        --panel: #101a31;
+        --panel2: #14213c;
+        --text: #edf5ff;
+        --muted: #a8b8d2;
+        --blue: #477bff;
+        --cyan: #58d6ed;
+        --purple: #9b79ff;
+        --line: rgba(160, 190, 255, 0.16);
+        --glow: rgba(71, 123, 255, 0.24);
+        --max: 1160px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(
+            ellipse at 78% 0%,
+            rgba(75, 102, 255, 0.18),
+            transparent 34%
+          ),
+          var(--bg);
+        color: var(--text);
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        line-height: 1.75;
+      }
+      a {
+        color: var(--cyan);
+        text-decoration: none;
+      }
+      a:hover {
+        color: #fff;
+      }
+      .wrap {
+        width: min(var(--max), calc(100% - 40px));
+        margin: auto;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: rgba(8, 13, 27, 0.88);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav {
+        height: 76px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 850;
+        letter-spacing: 0.02em;
+        color: #fff;
+        font-size: 1.08rem;
+      }
+      .mark {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(
+          145deg,
+          var(--cyan),
+          var(--blue) 58%,
+          var(--purple)
+        );
+        box-shadow: 0 0 28px var(--glow);
+        font-weight: 900;
+        color: #071020;
+      }
+      nav {
+        display: flex;
+        gap: 22px;
+        flex-wrap: wrap;
+        font-size: 0.9rem;
+      }
+      nav a {
+        color: var(--muted);
+      }
+      .hero {
+        padding: 92px 0 70px;
+        position: relative;
+        overflow: hidden;
+      }
+      .eyebrow {
+        color: var(--cyan);
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        font-size: 0.76rem;
+        font-weight: 800;
+      }
+      h1 {
+        font-size: clamp(2.6rem, 6vw, 5.4rem);
+        line-height: 1.04;
+        letter-spacing: -0.055em;
+        margin: 18px 0 24px;
+        max-width: 850px;
+      }
+      .gradient {
+        background: linear-gradient(90deg, #fff 8%, #8de9f5 48%, #a994ff 92%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .lead {
+        font-size: 1.18rem;
+        color: #c0cee4;
+        max-width: 780px;
+      }
+      .actions {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-top: 30px;
+      }
+      .btn {
+        display: inline-block;
+        padding: 12px 19px;
+        border-radius: 12px;
+        font-weight: 750;
+        background: linear-gradient(110deg, var(--blue), #725bdf);
+        color: white;
+        box-shadow: 0 10px 28px var(--glow);
+      }
+      .btn.secondary {
+        background: transparent;
+        border: 1px solid var(--line);
+        box-shadow: none;
+        color: var(--text);
+      }
+      .notice {
+        border: 1px solid rgba(255, 190, 100, 0.35);
+        background: rgba(255, 170, 70, 0.08);
+        padding: 18px 20px;
+        border-radius: 16px;
+        color: #f5d7ad;
+        margin: 22px 0 0;
+        max-width: 900px;
+      }
+      .section {
+        padding: 66px 0;
+        border-top: 1px solid var(--line);
+      }
+      .section h2 {
+        font-size: clamp(1.8rem, 3vw, 2.65rem);
+        line-height: 1.15;
+        letter-spacing: -0.035em;
+        margin: 0 0 18px;
+      }
+      .section h3 {
+        font-size: 1.2rem;
+        margin: 28px 0 8px;
+        color: #dceaff;
+      }
+      p {
+        color: #bac8de;
+        margin: 0 0 16px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-top: 28px;
+      }
+      .card {
+        background: linear-gradient(
+          160deg,
+          rgba(22, 37, 67, 0.94),
+          rgba(13, 22, 42, 0.94)
+        );
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 24px;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+      }
+      .card .icon {
+        font-size: 1.5rem;
+        margin-bottom: 12px;
+      }
+      .card h3 {
+        margin: 0 0 8px;
+      }
+      .card p {
+        font-size: 0.95rem;
+        margin: 0;
+      }
+      .split {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 30px;
+        align-items: start;
+      }
+      .facts {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .fact {
+        padding: 17px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+      }
+      .fact strong {
+        display: block;
+        color: #fff;
+        font-size: 1rem;
+      }
+      .fact span {
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+      .callout {
+        border-left: 3px solid var(--cyan);
+        padding: 18px 22px;
+        background: rgba(88, 214, 237, 0.07);
+        border-radius: 0 14px 14px 0;
+        margin: 24px 0;
+      }
+      .steps {
+        counter-reset: step;
+        display: grid;
+        gap: 14px;
+        margin-top: 24px;
+      }
+      .step {
+        counter-increment: step;
+        display: grid;
+        grid-template-columns: 48px 1fr;
+        gap: 16px;
+        padding: 18px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 15px;
+      }
+      .step:before {
+        content: counter(step, decimal-leading-zero);
+        font-weight: 900;
+        color: var(--cyan);
+        font-size: 1.1rem;
+      }
+      .step h3 {
+        margin: 0 0 4px;
+      }
+      .step p {
+        margin: 0;
+      }
+      .faq details {
+        padding: 18px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .faq summary {
+        cursor: pointer;
+        color: #e9f2ff;
+        font-weight: 750;
+      }
+      .faq details p {
+        margin: 12px 0 0;
+      }
+      .sources li {
+        margin: 10px 0;
+        color: var(--muted);
+        overflow-wrap: anywhere;
+      }
+      footer {
+        padding: 40px 0 55px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      .foot {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .small {
+        font-size: 0.85rem;
+        color: #91a4c2;
+      }
+      @media (max-width: 800px) {
+        nav {
+          display: none;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .split {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          padding-top: 65px;
+        }
+        .facts {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 480px) {
+        .wrap {
+          width: min(100% - 28px, var(--max));
+        }
+        .facts {
+          grid-template-columns: 1fr;
+        }
+        .section {
+          padding: 48px 0;
+        }
+      }
+    </style>
+    <style>
+      .header-desktop {
+        display: none;
+      }
+
+      @media screen and (max-width: 600px) {
+        .header-mobile {
+          display: none;
+        }
+        .header-desktop {
+          display: block;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section
+      data-bs-version="5.1"
+      class="image03 cid-vArTUp2VbO"
+      id="image04-0"
+    >
+      <div class="image-block m-auto">
+        <a href="https://wonderlandtime1.hpage.com"
+          ><div>
+            <img
+              src="/wonderlandtimes-Desktop.png"
+              class="header-mobile"
+              alt="Wonderland Time"
+              style="width: 100%"
+            />
+            <img
+              src="/wonderlandtimes-Mobile.png"
+              class="header-desktop"
+              alt="Wonderland Time"
+              style="width: 100%"
+            />
+          </div>
+        </a>
+      </div>
+    </section>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="#top"
+          ><span class="mark">W</span
+          ><span
+            >WONDERLAND <span style="color: var(--cyan)">TIME</span></span
+          ></a
+        >
+        <nav aria-label="Main navigation">
+          <a href="#overview">Overview</a><a href="#history">History</a
+          ><a href="#tokens">Tokens</a><a href="#treasury">Treasury</a
+          ><a href="#risks">Risks</a><a href="#faq">FAQ</a>
+        </nav>
+      </div>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <div class="wrap">
+          <div class="eyebrow">
+            Avalanche · Decentralized finance · Project guide
+          </div>
+          <h1>
+            <span class="gradient">Wonderland TIME</span><br />A guide to the
+            project, its tokens and its history.
+          </h1>
+          <p class="lead">
+            <a href="https://wonderland-zd.github.io/">Wonderland TIME</a>
+            became one of the best-known experiments in the early wave of
+            treasury-backed decentralized finance. This independent guide
+            explains the original TIME concept, the relationship between TIME,
+            MEMO and wMEMO, the DAO's treasury model, and the important changes
+            recorded in the project's own documentation.
+          </p>
+          <div class="actions">
+            <a class="btn" href="#overview">Explore the guide</a
+            ><a
+              class="btn secondary"
+              href="https://docs.wonderland.money/"
+              target="_blank"
+              rel="noopener"
+              >Read official documentation ↗</a
+            >
+          </div>
+          <div class="notice">
+            <strong>Historical-status notice:</strong> Wonderland's published
+            FAQ states that TIME and MEMO were deprecated in January 2022 and
+            rebases stopped in August 2022. This page is an educational history
+            and does not describe a currently verified staking or yield service.
+            Do not deposit funds or connect a wallet based only on old
+            instructions.
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="overview">
+        <div class="wrap split">
+          <div>
+            <div class="eyebrow">01 · Overview</div>
+            <h2>What was Wonderland Money?</h2>
+            <p>
+              Wonderland was a decentralized finance project associated with the
+              Avalanche blockchain and the TIME token. It emerged during a
+              period when DeFi teams were experimenting with protocol-owned
+              liquidity, treasury-backed assets, token incentives and
+              community-led governance. Its concept drew attention because it
+              combined a reserve-style treasury with a token economy and a
+              community that could participate in decisions about the protocol.
+            </p>
+            <p>
+              The project's own documentation describes Wonderland DAO as a DeFi
+              organization focused on venture-capital investments,
+              yield-oriented market strategies and expanding the utility of
+              Web3. It described wMEMO holders as participants in governance and
+              as holders of a token representing a share of a treasury
+              portfolio. These descriptions are useful for understanding the
+              project's stated design, but documentation can remain online after
+              a product changes or stops operating. Historical descriptions
+              should not be mistaken for current service guarantees.
+            </p>
+            <p>
+              Wonderland is therefore interesting from two perspectives: as an
+              example of an ambitious treasury-led DeFi design, and as a case
+              study in the importance of transparent governance, credible
+              operators, risk controls and clear communication. A token's
+              continued appearance in a wallet or market database does not prove
+              that its former protocol is active, supported or safe to use.
+            </p>
+          </div>
+          <div class="facts">
+            <div class="fact">
+              <strong>Project</strong
+              ><span>Wonderland Money / Wonderland DAO</span>
+            </div>
+            <div class="fact">
+              <strong>Historical network</strong><span>Avalanche C-Chain</span>
+            </div>
+            <div class="fact">
+              <strong>Original token</strong><span>TIME</span>
+            </div>
+            <div class="fact">
+              <strong>Related tokens</strong><span>MEMO and wMEMO</span>
+            </div>
+            <div class="fact">
+              <strong>Model</strong><span>Treasury-oriented DeFi / DAO</span>
+            </div>
+            <div class="fact">
+              <strong>Key status note</strong
+              ><span>TIME and MEMO deprecated, per FAQ</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="history">
+        <div class="wrap">
+          <div class="eyebrow">02 · Background</div>
+          <h2>How the Wonderland experiment developed</h2>
+          <p>
+            Wonderland appeared during the rapid expansion of decentralized
+            finance in 2021. At that time, many projects explored alternatives
+            to conventional financial products. Treasury-backed token protocols
+            were particularly visible: rather than relying only on a token's
+            trading price, they described a treasury of assets intended to
+            support protocol activity and provide resources for future strategy.
+            Wonderland adopted this broad family of ideas on Avalanche and used
+            TIME as its flagship token.
+          </p>
+          <p>
+            The project attracted attention for its staking and rebasing
+            mechanics, its treasury narrative and its community governance
+            structure. High advertised annual percentage yields were part of the
+            wider market environment in which these protocols competed for
+            users. Such headline figures were dependent on token-emission
+            formulas, token prices, participation and market conditions. They
+            were not the same as interest paid by a bank, and they did not
+            guarantee a positive return measured in dollars or another currency.
+          </p>
+          <p>
+            In January 2022, the project faced a major governance and trust
+            crisis. Public reporting at the time described controversy around a
+            treasury-management figure and a community debate about the
+            project's future. That episode illustrates why a decentralized label
+            alone is not enough to establish accountability. Participants still
+            need to understand who can move assets, how signers are selected,
+            what information is disclosed and how a community can respond when
+            confidence breaks down.
+          </p>
+          <p>
+            Wonderland's own FAQ later recorded important changes to its token
+            system. It says TIME and MEMO were deprecated in January 2022 and
+            that rebases were stopped on 13 August 2022. The same FAQ describes
+            wMEMO as the wrapped form of MEMO and gives historical guidance
+            about wrapping. Because the page is an older document and network
+            liquidity can change, readers should verify all current details
+            independently before considering any on-chain action.
+          </p>
+          <div class="callout">
+            <strong>How to read old documentation:</strong> Treat dates, token
+            ratios, contract addresses, staking screens and liquidity notes as
+            historical reference material unless a current official source
+            independently confirms them.
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="tokens">
+        <div class="wrap">
+          <div class="eyebrow">03 · Token structure</div>
+          <h2>TIME, MEMO and wMEMO explained</h2>
+          <p>
+            Wonderland's token names can be confusing because the protocol's
+            mechanics changed over time. In its original design, TIME was the
+            main token associated with the protocol. MEMO was used for the
+            staked position, while wMEMO represented a wrapped version of MEMO.
+            The exact meaning of a token balance depended on the protocol
+            version and the point in the project's history. This is one reason
+            old tutorials should not be followed without checking their date and
+            context.
+          </p>
+          <div class="grid">
+            <article class="card">
+              <div class="icon">⌛</div>
+              <h3>TIME</h3>
+              <p>
+                TIME was the original flagship token. It was associated with
+                Wonderland's reserve-currency narrative and its early staking
+                and minting design. The official FAQ says TIME was deprecated in
+                January 2022.
+              </p>
+            </article>
+            <article class="card">
+              <div class="icon">◉</div>
+              <h3>MEMO</h3>
+              <p>
+                MEMO was the staked form referenced in the protocol's original
+                token flow. Wonderland's FAQ describes it as the unwrapped
+                version associated with staked TIME and notes that the rebasing
+                process later ended.
+              </p>
+            </article>
+            <article class="card">
+              <div class="icon">◇</div>
+              <h3>wMEMO</h3>
+              <p>
+                wMEMO is described in official documentation as wrapped MEMO.
+                Wrapping was intended to represent a user's position in a
+                transferable form and support integrations with other DeFi
+                applications.
+              </p>
+            </article>
+          </div>
+          <h3>What does wrapping mean?</h3>
+          <p>
+            In crypto applications, wrapping generally means placing one token
+            representation into a contract and receiving another token that
+            represents the underlying position. A wrapped token can be designed
+            to work more conveniently with decentralized exchanges, lending
+            markets or cross-chain systems. It does not remove smart-contract
+            risk. It can introduce additional dependencies, including the
+            wrapper contract, bridges, liquidity pools and any external protocol
+            that accepts the wrapped asset.
+          </p>
+          <p>
+            Wonderland's documentation describes wMEMO as usable for governance
+            and as an asset that could be used in other DeFi contexts. It also
+            lists wMEMO contract addresses across several networks and warns
+            that some deployments had low liquidity. Contract addresses are
+            especially sensitive information: a single incorrect character can
+            point to a different asset. Always retrieve addresses from a
+            verified, current official source and confirm the chain before
+            interacting.
+          </p>
+          <h3>Why the end of rebasing matters</h3>
+          <p>
+            A rebase changes a token balance according to a protocol-defined
+            mechanism. In Wonderland's early design, rebasing was part of the
+            staking experience. The project's FAQ says rebases were stopped in
+            August 2022. As a result, older descriptions of recurring balance
+            increases or very large APY figures do not describe the later
+            documented system. A displayed historical APY should never be used
+            as a forecast of future returns.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="treasury">
+        <div class="wrap">
+          <div class="eyebrow">04 · Treasury and governance</div>
+          <h2>The treasury-backed DAO model</h2>
+          <p>
+            A treasury is a pool of assets controlled by a protocol, foundation
+            or governance arrangement. In a treasury-oriented DeFi model, those
+            assets may be held in cryptocurrencies, stablecoins, liquidity
+            positions or other investments. The intended purpose can include
+            funding development, supporting liquidity, making strategic
+            investments or pursuing returns. The presence of a treasury does not
+            automatically mean that every token holder has a direct, enforceable
+            claim on each asset inside it.
+          </p>
+          <p>
+            Wonderland's documentation described its treasury as a portfolio
+            managed through community governance and specialist operators. It
+            presented wMEMO as a token connected to participation in the DAO and
+            its treasury. This model raises practical questions that apply to
+            every investment DAO: Who has custody? Who can execute transactions?
+            Are assets held in audited contracts or multisignature wallets? How
+            often are holdings reported? Are liabilities and vesting schedules
+            visible? What happens when voters disagree with operators?
+          </p>
+          <h3>Governance in practice</h3>
+          <p>
+            Decentralized autonomous organizations commonly use proposals and
+            token-weighted voting to coordinate decisions. A proposal may cover
+            treasury allocation, protocol parameters, contributor compensation,
+            partnerships or operational changes. Wonderland's documentation
+            refers to governance proposals and community voting. Token-weighted
+            systems can make participation transparent, but voting power is not
+            necessarily distributed evenly. Large holders may have more
+            influence, and voter turnout can be low.
+          </p>
+          <p>
+            Good governance requires more than a voting page. It depends on
+            clear proposal processes, meaningful disclosures, understandable
+            financial reports, conflict-of-interest policies and a reliable
+            mechanism for implementing approved decisions. Multisignature
+            controls can reduce reliance on one key, but they do not eliminate
+            the need to know who the signers are, how they are selected and what
+            safeguards apply to emergency actions.
+          </p>
+          <div class="callout">
+            A treasury-backed token is not a bank deposit, insured account or
+            guaranteed redemption claim. Token value can diverge sharply from
+            any estimated treasury backing, especially when liquidity is thin or
+            confidence deteriorates.
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="avalanche">
+        <div class="wrap">
+          <div class="eyebrow">05 · Blockchain context</div>
+          <h2>Wonderland and the Avalanche ecosystem</h2>
+          <p>
+            Avalanche is a blockchain platform designed to support smart
+            contracts and decentralized applications. Wonderland's original TIME
+            ecosystem was associated with the Avalanche C-Chain, an environment
+            compatible with the Ethereum Virtual Machine. EVM compatibility
+            allows developers to use familiar smart-contract tools and wallet
+            software, while users can interact with decentralized exchanges and
+            other applications through supported wallets.
+          </p>
+          <p>
+            On-chain activity is public, but public visibility is not the same
+            as complete transparency. A blockchain explorer can show
+            transactions, token transfers and contract interactions. It may not
+            explain the economic purpose of a transaction, identify the
+            beneficial owner of a wallet or reveal off-chain agreements. A
+            responsible review combines blockchain data with documentation,
+            governance records, independent analysis and a clear understanding
+            of the risks.
+          </p>
+          <p>
+            Network fees are another practical consideration. Transactions on
+            Avalanche require the network's native gas asset, and fees can vary
+            with network conditions. A transaction can fail, execute at an
+            unexpected price or interact with a malicious contract if the user
+            has not checked the destination and permissions. Never approve a
+            wallet request simply because a website uses familiar branding.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="risks">
+        <div class="wrap">
+          <div class="eyebrow">06 · Risk awareness</div>
+          <h2>Risks, verification and safer research</h2>
+          <p>
+            Cryptocurrency projects involve substantial risks, and older DeFi
+            projects can carry additional uncertainty. A protocol may change its
+            contracts, stop maintaining an interface, lose liquidity, alter
+            governance or cease operating. A token can remain visible on-chain
+            long after the service that originally issued or promoted it has
+            changed. The name of a project, an old social account or a familiar
+            logo is not proof that a website is official.
+          </p>
+          <div class="grid">
+            <article class="card">
+              <h3>Smart-contract risk</h3>
+              <p>
+                Contracts may contain bugs, design weaknesses or permissions
+                that allow unexpected actions. Audits are useful but cannot
+                prove that a system is risk-free or that every deployment is
+                identical.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Liquidity risk</h3>
+              <p>
+                A token may have little trading depth. Large orders can move the
+                market, and a quoted price may not be achievable for the amount
+                someone wants to sell.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Governance risk</h3>
+              <p>
+                Voting power, signer arrangements and operational decisions can
+                be concentrated. Governance processes may not protect every
+                holder equally.
+              </p>
+            </article>
+          </div>
+          <h3>Practical checks before any wallet interaction</h3>
+          <div class="steps">
+            <div class="step">
+              <div>
+                <h3>Start with official documentation</h3>
+                <p>
+                  Use the published documentation as a historical source, then
+                  check whether a page has a recent update date and whether its
+                  instructions still apply.
+                </p>
+              </div>
+            </div>
+            <div class="step">
+              <div>
+                <h3>Verify the domain independently</h3>
+                <p>
+                  Do not rely on unsolicited messages, search advertisements or
+                  direct messages. Compare the domain with trusted documentation
+                  and established project channels.
+                </p>
+              </div>
+            </div>
+            <div class="step">
+              <div>
+                <h3>Check contract and network details</h3>
+                <p>
+                  Confirm the full contract address, blockchain network, token
+                  symbol and relevant explorer record. Similar names and symbols
+                  can refer to unrelated assets.
+                </p>
+              </div>
+            </div>
+            <div class="step">
+              <div>
+                <h3>Review approvals carefully</h3>
+                <p>
+                  Read wallet prompts. Avoid unlimited approvals where they are
+                  unnecessary, and never share a seed phrase or private key with
+                  a website or support agent.
+                </p>
+              </div>
+            </div>
+            <div class="step">
+              <div>
+                <h3>Assume old yield claims are obsolete</h3>
+                <p>
+                  Wonderland's FAQ records that rebases stopped in 2022. Do not
+                  treat old APY screenshots or archived staking guides as
+                  current offers.
+                </p>
+              </div>
+            </div>
+          </div>
+          <p>
+            This page is informational and is not financial, legal or tax
+            advice. It does not recommend buying, selling, staking, wrapping,
+            bridging or depositing any token. Anyone evaluating a digital asset
+            should consider their own circumstances and consult qualified
+            independent professionals where appropriate.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="wrap faq">
+          <div class="eyebrow">07 · Frequently asked questions</div>
+          <h2>Wonderland TIME: common questions</h2>
+          <details>
+            <summary>What is Wonderland TIME?</summary>
+            <p>
+              Wonderland TIME refers to the original token associated with
+              Wonderland Money, a DeFi project built around the Avalanche
+              ecosystem. The project described a treasury-oriented model with
+              token incentives and community governance. TIME is now best
+              understood in its historical context; the official FAQ says it was
+              deprecated in January 2022.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Is Wonderland still offering the original TIME staking rewards?
+            </summary>
+            <p>
+              The official FAQ says rebases stopped on 13 August 2022 and TIME
+              and MEMO were deprecated in January 2022. Therefore, old staking
+              and rebase instructions should not be presented as a current
+              service. Verify any claim of active functionality through current,
+              independently confirmed official channels.
+            </p>
+          </details>
+          <details>
+            <summary>What is the difference between MEMO and wMEMO?</summary>
+            <p>
+              Wonderland documentation describes MEMO as the unwrapped token and
+              wMEMO as wrapped MEMO. The wrapped representation was designed to
+              make the position usable in other DeFi contexts. The exact current
+              usability of any token or contract should be checked on the
+              relevant network.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Does treasury backing guarantee the price of TIME?
+            </summary>
+            <p>
+              No. A treasury narrative or historical backing calculation does
+              not guarantee a market price, redemption value or recovery of
+              funds. Market liquidity, asset values, liabilities, governance and
+              contract mechanics can all affect outcomes.
+            </p>
+          </details>
+          <details>
+            <summary>Where can I find official Wonderland information?</summary>
+            <p>
+              The published documentation is available at
+              <a
+                href="https://docs.wonderland.money/"
+                target="_blank"
+                rel="noopener"
+                >docs.wonderland.money</a
+              >. Its FAQ, contracts page and links page are useful starting
+              points. Because some material is several years old, pay close
+              attention to dates and verify details before acting.
+            </p>
+          </details>
+          <details>
+            <summary>Is this website an official Wonderland website?</summary>
+            <p>
+              No. This page is an independent educational guide created to
+              explain the project's history and terminology. It is not
+              affiliated with, endorsed by or operated by Wonderland, its former
+              contributors or any token issuer.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Can I use an old contract address from a tutorial?
+            </summary>
+            <p>
+              Do not assume an address in an archived tutorial is suitable for a
+              current transaction. Confirm the address from a current trusted
+              source, verify the network and inspect the contract using a
+              reputable block explorer. If the current status cannot be
+              established, do not interact.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Does a token listing prove that the protocol is active?
+            </summary>
+            <p>
+              No. Market-data websites and exchanges can continue to display
+              token information after a protocol changes or stops operating. A
+              listing does not establish active development, safe deposits,
+              working redemptions or official support.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="section" id="sources">
+        <div class="wrap">
+          <div class="eyebrow">08 · References</div>
+          <h2>Sources and further reading</h2>
+          <p>
+            This guide combines information from Wonderland's published
+            documentation with independent contextual sources. The official
+            pages are the primary reference for how Wonderland described its own
+            token system. Independent sources are included for additional
+            context, not as a substitute for checking current on-chain
+            conditions.
+          </p>
+          <ul class="sources">
+            <li>
+              <a
+                href="https://docs.wonderland.money/"
+                target="_blank"
+                rel="noopener"
+                >Wonderland Documentation — Introduction</a
+              >: the DAO's stated purpose, treasury concept and governance
+              model.
+            </li>
+            <li>
+              <a
+                href="https://docs.wonderland.money/basics/faq"
+                target="_blank"
+                rel="noopener"
+                >Wonderland Documentation — FAQ</a
+              >: token deprecation, end of rebases, MEMO and wMEMO terminology,
+              and historical guidance.
+            </li>
+            <li>
+              <a
+                href="https://docs.wonderland.money/ecosystem/contracts"
+                target="_blank"
+                rel="noopener"
+                >Wonderland Documentation — Contracts</a
+              >: historical contract references and network context.
+            </li>
+            <li>
+              <a
+                href="https://docs.wonderland.money/ecosystem/links"
+                target="_blank"
+                rel="noopener"
+                >Wonderland Documentation — Links</a
+              >: the project's published directory of ecosystem resources.
+            </li>
+            <li>
+              <a
+                href="https://support.bitrue.com/hc/en-001/articles/4410362258841-Wonderland-TIME-Listing-On-Bitru"
+                target="_blank"
+                rel="noopener"
+                >Bitrue support article</a
+              >: historical exchange description of the TIME token and its
+              original reserve-currency positioning.
+            </li>
+            <li>
+              <a
+                href="https://www.coincarp.com/currencies/wonderland/"
+                target="_blank"
+                rel="noopener"
+                >CoinCarp — Wonderland</a
+              >: third-party token reference information. Market listings and
+              supply data may be incomplete or change over time.
+            </li>
+          </ul>
+          <p class="small">
+            Editorial note: Project status, token liquidity, contract safety and
+            official support can change. This guide intentionally avoids live
+            price quotes, APY claims and unverified calls to action. Last
+            editorial review: December 2026.
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap foot">
+        <div>
+          <strong>WONDERLAND TIME</strong><br /><span class="small"
+            >Independent educational resource · Not financial advice</span
+          >
+        </div>
+        <div>
+          <a href="#top">Back to top ↑</a> ·
+          <a
+            href="https://docs.wonderland.money/"
+            target="_blank"
+            rel="noopener"
+            >Official documentation</a
+          >
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
